@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ДЗ 32.1 — LiveSearch фільмів (OMDb API)</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>LiveSearch фільмів</h1>
+      <span class="badge">OMDb API</span>
+    </header>
+
+    <section class="searchbar" role="search">
+      <div class="field">
+        <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.57-4.23C16 6.01 13.99 4 11.5 4S7 6.01 7 9.5 9.01 15 11.5 15a6.5 6.5 0 0 0 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-4 0C9.01 14 7 11.99 7 9.5S9.01 5 11.5 5 16 7.01 16 9.5 13.99 14 11.5 14z"/>
+        </svg>
+        <input id="query" type="search" placeholder="Почніть вводити назву фільму…" autocomplete="off" aria-label="Пошук фільмів" />
+      </div>
+      <button id="clearBtn" class="btn-clear" type="button" aria-label="Очистити">Очистити</button>
+    </section>
+
+    <div class="meta">
+      <span id="status" class="hint" role="status" aria-live="polite">Введіть щонайменше 2 символи…</span>
+      <span class="dot"></span>
+      <span id="count" class="hint"></span>
+    </div>
+
+    <div id="results" class="grid" aria-live="polite" aria-busy="false"></div>
+
+    <template id="cardTpl">
+      <article class="card">
+        <img class="poster" alt="" />
+        <div class="card-body">
+          <div class="title"></div>
+          <div class="sub"></div>
+          <div class="chips"></div>
+        </div>
+      </article>
+    </template>
+
+    <div id="messages" class="stack"></div>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js" type="module"></script>
+</body>
+</html>
